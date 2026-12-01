@@ -1,0 +1,1 @@
+ALTER TABLE projects ADD COLUMN images_json TEXT NOT NULL DEFAULT '[]';

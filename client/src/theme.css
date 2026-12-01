@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+@theme {
+  --text-xs: 12px; --text-xs--line-height: 16px;
+  --text-sm: 14px; --text-sm--line-height: 20px;
+  --text-base: 16px; --text-base--line-height: 24px;
+  --text-lg: 18px; --text-lg--line-height: 28px;
+  --text-xl: 20px; --text-xl--line-height: 28px;
+  --text-2xl: 24px; --text-2xl--line-height: 32px;
+  --text-3xl: 30px; --text-3xl--line-height: 36px;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+:root{
+  color-scheme: dark;
+  --bg:#0C1210; --surface:#151D1A; --surface2:#1B2622; --text:#EDF2EF; --dim:#9AB0A6; --border:#24332E; --accent:#10B981; --amber:#F59E0B; --radius:16px;
+  --space-surface:var(--surface); --space-surface-alt:var(--surface2); --space-muted:var(--dim); --space-border:var(--border); --space-accent:var(--accent);
+}
+@media (prefers-color-scheme: light){
+  :root{ color-scheme: light; --bg:#EEF3F0; --surface:#FFFFFF; --surface2:#E6EEEA; --text:#12201A; --dim:#5B6F66; --border:#D6E2DB; }
+}
+@layer base{ button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem;} input,textarea,select{max-width:100%;box-sizing:border-box} }
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+@keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.live-dot{animation:pulseDot 1.2s infinite}
+.no-scrollbar{scrollbar-width:none;-ms-overflow-style:none}.no-scrollbar::-webkit-scrollbar{display:none}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.live-dot,.floaty{animation:none}}
+.floaty{animation:floaty 5s ease-in-out infinite}
+
+@keyframes workBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes packetMove{0%{transform:translateX(-3px);opacity:.4}50%{transform:translateX(3px);opacity:1}100%{transform:translateX(-3px);opacity:.4}}
+@keyframes ringPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.45)}50%{box-shadow:0 0 0 6px rgba(245,158,11,0)}}
+.work-bob{animation:workBob .7s ease-in-out infinite}
+.packet-move{animation:packetMove 1s ease-in-out infinite}
+.room-active{animation:ringPulse 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.work-bob,.packet-move,.room-active{animation:none}}
+
+/* DENAH KANTOR AGEN — gedung tanpa atap dilihat dari atas */
+.building-shell{background:#3d3830;border:4px solid #575046;border-radius:10px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.45),0 10px 28px rgba(0,0,0,.45)}
+.room-wall-idle{border:3px solid #6e675c;box-shadow:inset 0 0 0 1px rgba(0,0,0,.5);opacity:.72}
+.room-wall-done{border:3px solid #7d7466;box-shadow:inset 0 0 0 1px rgba(0,0,0,.5),inset 0 0 22px rgba(16,185,129,.20)}
+.room-wall-active{border:3px solid #f59e0b;box-shadow:inset 0 0 0 1px rgba(0,0,0,.5),inset 0 0 26px rgba(245,158,11,.30)}
+.door-gap{position:absolute;bottom:-3px;left:50%;transform:translateX(-50%);width:26%;height:3px;background:#3d3830;z-index:5}
+.corridor-strip{position:relative;display:flex;align-items:center;min-height:26px;padding:4px 8px;background:repeating-linear-gradient(90deg,#494237 0 16px,#423c33 16px 32px);border:3px solid #6e675c;box-shadow:inset 0 0 0 1px rgba(0,0,0,.5);overflow:hidden}
+@keyframes packetTravel{0%{left:2%;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:94%;opacity:0}}
+.packet-travel{position:absolute;top:50%;margin-top:-9px;animation:packetTravel 9s linear infinite}
+.floor-carpet{background-color:#26314d;background-image:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1.6px);background-size:9px 9px}
+.floor-tile{background-color:#1d2f42;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:15px 15px}
+.floor-wood{background-color:#33241a;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 13px)}
+.floor-studio{background-color:#331d28;background-image:radial-gradient(rgba(255,255,255,.12) 1.5px,transparent 2.2px);background-size:11px 11px}
+.floor-art{background-color:#2e1d38;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:11px 11px}
+.floor-check{background-color:#233218;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:13px 13px}
+.floor-launch{background-color:#173328;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.6px);background-size:10px 10px}
+@media (prefers-reduced-motion: reduce){.packet-travel{animation:none}}
